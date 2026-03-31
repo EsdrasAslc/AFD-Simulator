@@ -19,6 +19,16 @@ public class Alfabeto {
         }
     }
 
+    boolean contem (String letra) {
+    	for (String l : this.alfabeto) {
+    		if (l.equals(letra)) {
+    			return true;
+    		}
+    	}
+    	
+    	return false;
+    }
+    
     String[] getAlfabeto() { 
         return alfabeto;
     }

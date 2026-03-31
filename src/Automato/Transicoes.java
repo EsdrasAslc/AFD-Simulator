@@ -13,6 +13,7 @@ public class Transicoes {
     
     String consumir(String estado, String letra) {
         Transicao t = this.buscar(estado, letra);
+        
 
         if (t == null) {
             return null;

@@ -40,18 +40,46 @@ public class AFD {
     void verificarAFD(String expressao) {
     	String estadoAtual = estados.getEstadoIncial();
     	String[] cadeia = expressao.split("");
+    	boolean transitar = true;
     	
-    	for(String letra : cadeia) {
-    		estadoAtual = transicoes.consumir(estadoAtual, letra);
-    	}
+    	try {
+	    	for(String letra : cadeia) {
+	    		
+	    		
+	    		if (this.alfabeto.contem(letra)) {
+	    			transitar = true;
+	    		}
+	    		
+	    		if (letra.isBlank()) {
+	    			transitar = false;
+	    		}
+	    		
+	    		if (!this.alfabeto.contem(letra) && !letra.isBlank()) {
+	    			System.out.println("A Cadeia não pode ser resolvida pois existe um erro léxico");
+	    			throw new IllegalArgumentException(
+	                        "Letra: '" + letra + "' não definida no alfabeto."
+	    	                );
+	    		}
+	    		
+	    		if (transitar) {
+		    		estadoAtual = transicoes.consumir(estadoAtual, letra);
+
+	    		}
+	    			
+	    	}
+	    	
+	    	boolean success = estados.isFinal(estadoAtual);
+	    	
+	    	if (success) {
+	    		System.out.println("A cadeia desse autômato é válida");
+	    	} else {
+	    		System.out.println("A cadeia desse autômato não é válida");
+	    	}
+			
+		} catch (Exception e) {
+			// TODO: handle exception
+		}   	
     	
-    	boolean success = estados.isFinal(estadoAtual);
-    	
-    	if (success) {
-    		System.out.println("A cadeia desse autômato é válida");
-    	} else {
-    		System.out.println("A cadeia desse autômato não é válida");
-    	}
     	
 	 }
     
